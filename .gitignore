@@ -3,3 +3,5 @@
 *.pdf
 gre prep 图片.png
 YYF单词助手.html
+# keep PDFs that the site links to
+!images/projects/*.pdf

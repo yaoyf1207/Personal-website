@@ -606,6 +606,243 @@
       }
     }
 
+    /* ===== BIG TOOL ILLUSTRATIONS (magnifier + toolbox) ===== */
+    .interactive-card { cursor: pointer; user-select: none; }
+    .about-tools {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 44px;
+    }
+    .tool-block {
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+      padding: 24px 12px 12px;
+      outline: none;
+    }
+    .tool-label {
+      margin-top: 28px;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--charcoal);
+    }
+    .tool-hint {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-lighter);
+      letter-spacing: 0.02em;
+      margin-top: 5px;
+      transition: opacity 0.3s;
+    }
+    .tool-block.open .tool-hint { opacity: 0; }
+
+    /* --- magnifying glass --- */
+    .magnifier {
+      position: relative;
+      width: 240px;
+      height: 236px;
+      margin: 0 auto;
+    }
+    .mag-handle {
+      position: absolute;
+      width: 26px;
+      height: 104px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #6a5d53, #2D2D2D);
+      top: 150px;
+      left: 150px;
+      transform-origin: top center;
+      transform: rotate(45deg);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+      z-index: 1;
+    }
+    .mag-lens {
+      position: absolute;
+      top: 4px;
+      left: 12px;
+      width: 176px;
+      height: 176px;
+      border-radius: 50%;
+      border: 11px solid #2D2D2D;
+      background: radial-gradient(circle at 34% 28%, rgba(255,255,255,0.96), rgba(195,177,225,0.30) 72%);
+      overflow: hidden;
+      box-shadow: 0 12px 34px rgba(0,0,0,0.16), inset 0 0 0 2px rgba(255,255,255,0.5);
+      z-index: 2;
+      transition: filter 0.55s cubic-bezier(0.16,1,0.3,1), opacity 0.55s, transform 0.55s;
+    }
+    .mag-lens::after {
+      content: '';
+      position: absolute;
+      top: 16px; left: 22px;
+      width: 56px; height: 30px;
+      background: rgba(255,255,255,0.6);
+      border-radius: 50%;
+      transform: rotate(-32deg);
+      filter: blur(3px);
+      pointer-events: none;
+      z-index: 4;
+    }
+    .mag-q {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 3.4rem;
+      color: rgba(61,53,48,0.22);
+      transition: opacity 0.4s;
+    }
+    /* When opened: the glass blurs & fades, and the tags burst out of the frame */
+    .tool-block.open .mag-lens { filter: blur(5px); opacity: 0.35; transform: scale(0.9); }
+    .tool-block.open .mag-handle { filter: blur(4px); opacity: 0.4; }
+    .tool-block.open .mag-q { opacity: 0; }
+
+    .mag-burst {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 6;
+    }
+    .burst-tag {
+      position: absolute;
+      top: 92px; left: 100px;
+      transform: translate(-50%, -50%) scale(0.25);
+      opacity: 0;
+      background: rgba(255,140,107,0.16);
+      color: var(--coral-deep);
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(255,140,107,0.18);
+      transition: transform 0.6s cubic-bezier(0.34,1.56,0.64,1), opacity 0.45s;
+    }
+    .tool-block.open .burst-tag { opacity: 1; }
+    .tool-block.open .burst-tag:nth-child(1){ transform: translate(calc(-50% - 150px), calc(-50% - 28px)) scale(1); }
+    .tool-block.open .burst-tag:nth-child(2){ transform: translate(calc(-50% - 96px), calc(-50% - 118px)) scale(1); }
+    .tool-block.open .burst-tag:nth-child(3){ transform: translate(calc(-50% + 8px), calc(-50% - 150px)) scale(1); }
+    .tool-block.open .burst-tag:nth-child(4){ transform: translate(calc(-50% + 118px), calc(-50% - 116px)) scale(1); }
+    .tool-block.open .burst-tag:nth-child(5){ transform: translate(calc(-50% + 158px), calc(-50% - 16px)) scale(1); }
+    .tool-block.open .burst-tag:nth-child(6){ transform: translate(calc(-50% + 44px), calc(-50% + 96px)) scale(1); }
+    .tool-block.open .burst-tag:nth-child(1){ transition-delay: .03s; }
+    .tool-block.open .burst-tag:nth-child(2){ transition-delay: .07s; }
+    .tool-block.open .burst-tag:nth-child(3){ transition-delay: .11s; }
+    .tool-block.open .burst-tag:nth-child(4){ transition-delay: .15s; }
+    .tool-block.open .burst-tag:nth-child(5){ transition-delay: .19s; }
+    .tool-block.open .burst-tag:nth-child(6){ transition-delay: .23s; }
+
+    /* --- toolbox --- */
+    .toolbox {
+      position: relative;
+      width: 232px;
+      margin: 0 auto;
+      perspective: 800px;
+    }
+    .tb-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      justify-content: center;
+      align-items: flex-end;
+      min-height: 100px;
+      margin-bottom: 6px;
+      padding: 0 4px;
+    }
+    .tb-tools .pill {
+      opacity: 0;
+      transform: translateY(68px) scale(0.7);
+      transition: transform 0.55s cubic-bezier(0.34,1.56,0.64,1), opacity 0.4s;
+    }
+    .tool-block.open .tb-tools .pill { opacity: 1; transform: translateY(0) scale(1); }
+    .tool-block.open .tb-tools .pill:nth-child(1){transition-delay:.04s}
+    .tool-block.open .tb-tools .pill:nth-child(2){transition-delay:.08s}
+    .tool-block.open .tb-tools .pill:nth-child(3){transition-delay:.12s}
+    .tool-block.open .tb-tools .pill:nth-child(4){transition-delay:.16s}
+    .tool-block.open .tb-tools .pill:nth-child(5){transition-delay:.20s}
+    .tool-block.open .tb-tools .pill:nth-child(6){transition-delay:.24s}
+    .tool-block.open .tb-tools .pill:nth-child(7){transition-delay:.28s}
+    .tool-block.open .tb-tools .pill:nth-child(8){transition-delay:.32s}
+    .tool-block.open .tb-tools .pill:nth-child(9){transition-delay:.36s}
+    .tool-block.open .tb-tools .pill:nth-child(10){transition-delay:.40s}
+    .tb-box { position: relative; height: 118px; }
+    .tb-base {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 92px;
+      background: linear-gradient(160deg, #FF9E6B, #E8735A);
+      border-radius: 12px 12px 16px 16px;
+      box-shadow: inset 0 -10px 18px rgba(0,0,0,0.14), 0 12px 28px rgba(232,115,90,0.32);
+    }
+    .tb-base::after {
+      content: '';
+      position: absolute;
+      top: 32px; left: 50%;
+      transform: translateX(-50%);
+      width: 30px; height: 22px;
+      background: rgba(0,0,0,0.18);
+      border-radius: 4px;
+    }
+    .tb-lid {
+      position: absolute;
+      left: -3px; right: -3px; top: 0;
+      height: 40px;
+      background: linear-gradient(#FFC078, #FF9E6B);
+      border-radius: 12px 12px 6px 6px;
+      transform-origin: bottom center;
+      transition: transform 0.55s cubic-bezier(0.16,1,0.3,1);
+      z-index: 3;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.12);
+    }
+    .tb-lid::before {
+      content: '';
+      position: absolute;
+      top: -14px; left: 50%;
+      transform: translateX(-50%);
+      width: 66px; height: 16px;
+      border: 5px solid #C85A3E;
+      border-bottom: none;
+      border-radius: 16px 16px 0 0;
+    }
+    .tool-block.open .tb-lid { transform: translateY(-4px) rotateX(-128deg); }
+    @media (max-width: 768px) {
+      .about-tools { grid-template-columns: 1fr; gap: 48px; }
+    }
+
+    /* small logo inside timeline cards */
+    .tl-logo {
+      height: 34px;
+      display: flex;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .tl-logo svg { height: 100%; width: auto; }
+    .tl-card {
+      cursor: pointer;
+    }
+    .tl-badge {
+      display: inline-block;
+      font-size: 0.6rem;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: white;
+      padding: 3px 10px;
+      border-radius: 100px;
+      margin-bottom: 10px;
+    }
+    .tl-open-cue {
+      margin-top: 12px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-lighter);
+      transition: all 0.3s;
+    }
+    .tl-card:hover .tl-open-cue { color: var(--coral); }
+
     /* ========== MARQUEE STRIP ========== */
     .marquee-strip {
       overflow: hidden;
@@ -740,6 +977,277 @@
       .timeline-line { left: 20px; }
       .tl-item { padding-right: 0 !important; padding-left: 56px !important; justify-content: flex-start !important; }
       .tl-item::before { left: 20px; }
+    }
+
+    /* ========== WORK LOGO CARDS ========== */
+    .logo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .logo-card {
+      background: white;
+      border: 1px solid rgba(0,0,0,0.05);
+      border-radius: 24px;
+      padding: 36px 28px 28px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.04);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-family: inherit;
+      position: relative;
+      overflow: hidden;
+    }
+    .logo-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--logo-glow, linear-gradient(135deg, rgba(255,140,107,0.06), transparent));
+      opacity: 0;
+      transition: opacity 0.45s;
+      pointer-events: none;
+    }
+    .logo-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.09);
+      border-color: rgba(0,0,0,0.02);
+    }
+    .logo-card:hover::after { opacity: 1; }
+    .logo-mark {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .logo-mark svg { height: 100%; width: auto; }
+    .logo-company {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      margin-bottom: 4px;
+    }
+    .logo-role {
+      font-size: 0.82rem;
+      color: var(--coral-deep);
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+    .logo-date {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-lighter);
+      letter-spacing: 0.03em;
+      margin-bottom: 14px;
+    }
+    .logo-cta {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-lighter);
+      transition: all 0.3s;
+    }
+    .logo-card:hover .logo-cta { color: var(--coral); transform: translateX(0); }
+    .logo-tag {
+      display: inline-block;
+      font-size: 0.62rem;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: white;
+      padding: 3px 10px;
+      border-radius: 100px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 768px) {
+      .logo-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ========== BOOK OF LIFE ========== */
+    .book-section { background: linear-gradient(180deg, var(--warm-white) 0%, var(--cream) 100%); }
+    .book-intro {
+      font-size: 1.05rem;
+      color: var(--text-light);
+      max-width: 620px;
+      line-height: 1.7;
+      margin-bottom: 56px;
+    }
+    .book {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 40px;
+      max-width: 960px;
+      margin: 0 auto;
+      align-items: start;
+    }
+    /* spine / chapter list */
+    .book-spine {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: sticky;
+      top: 100px;
+    }
+    .chapter-tab {
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-left: 2px solid rgba(0,0,0,0.08);
+      padding: 12px 18px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      border-radius: 0 10px 10px 0;
+    }
+    .chapter-tab:hover { background: rgba(255,140,107,0.06); }
+    .chapter-tab.active {
+      border-left: 2px solid var(--coral);
+      background: rgba(255,140,107,0.1);
+    }
+    .chapter-tab .ch-num {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.1em;
+      color: var(--coral);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 3px;
+    }
+    .chapter-tab .ch-name {
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--charcoal);
+    }
+    .chapter-tab .ch-year {
+      font-size: 0.72rem;
+      color: var(--text-lighter);
+    }
+    /* open page */
+    .book-page {
+      background: var(--warm-white);
+      border-radius: 4px 20px 20px 4px;
+      padding: 48px 52px;
+      box-shadow: 0 10px 50px rgba(0,0,0,0.07), inset 6px 0 16px -8px rgba(0,0,0,0.12);
+      border: 1px solid rgba(0,0,0,0.04);
+      position: relative;
+      min-height: 380px;
+    }
+    .book-page::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: linear-gradient(to bottom, var(--peach), var(--lavender));
+      border-radius: 4px 0 0 4px;
+    }
+    .page-content { display: none; animation: pageFade 0.55s cubic-bezier(0.16,1,0.3,1); }
+    .page-content.active { display: block; }
+    @keyframes pageFade {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .page-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 10px;
+    }
+    .page-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 600;
+      color: var(--charcoal);
+      line-height: 1.25;
+      margin-bottom: 20px;
+    }
+    .page-body p {
+      font-size: 0.95rem;
+      color: var(--text-light);
+      line-height: 1.85;
+      margin-bottom: 16px;
+    }
+    .page-body em { font-style: italic; }
+    .page-pull {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--coral-deep);
+      border-left: 3px solid var(--peach);
+      padding-left: 18px;
+      margin: 22px 0;
+      line-height: 1.5;
+    }
+    .page-num {
+      position: absolute;
+      bottom: 24px; right: 36px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-lighter);
+    }
+    @media (max-width: 768px) {
+      .book { grid-template-columns: 1fr; gap: 20px; }
+      .book-spine {
+        flex-direction: row;
+        overflow-x: auto;
+        position: static;
+        gap: 8px;
+        padding-bottom: 8px;
+      }
+      .chapter-tab {
+        border-left: none;
+        border-bottom: 2px solid rgba(0,0,0,0.08);
+        border-radius: 10px 10px 0 0;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .chapter-tab.active { border-left: none; border-bottom: 2px solid var(--coral); }
+      .chapter-tab .ch-year { display: none; }
+      .book-page { padding: 36px 28px; border-radius: 20px; }
+    }
+
+    /* ========== FUN FACTS (mars-tin style) ========== */
+    .facts-section { padding: 110px 0; }
+    .facts-intro {
+      font-size: 1.05rem;
+      color: var(--text-light);
+      max-width: 600px;
+      line-height: 1.7;
+      margin-bottom: 48px;
+    }
+    .facts-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px 40px;
+      max-width: 960px;
+    }
+    .fact-row {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      padding: 16px 0;
+      border-bottom: 1px dashed rgba(0,0,0,0.08);
+    }
+    .fact-emoji {
+      font-size: 1.5rem;
+      line-height: 1.4;
+      flex-shrink: 0;
+      transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+    }
+    .fact-row:hover .fact-emoji { transform: scale(1.3) rotate(-8deg); }
+    .fact-text {
+      font-size: 0.92rem;
+      color: var(--text-light);
+      line-height: 1.65;
+    }
+    .fact-text strong { color: var(--charcoal); font-weight: 600; }
+    @media (max-width: 768px) {
+      .facts-list { grid-template-columns: 1fr; gap: 0 0; }
     }
 
     /* ========== PROJECTS ========== */
@@ -1077,6 +1585,201 @@
       .facts-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
+    /* ===== READING BOOKSHELF (人生之书) ===== */
+    .world-subblock { margin-top: 80px; }
+    .world-subhead {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+      font-weight: 600;
+      color: var(--charcoal);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .world-subsub {
+      color: var(--text-light);
+      font-size: 0.95rem;
+      margin-bottom: 28px;
+      max-width: 620px;
+      line-height: 1.6;
+    }
+    .bookshelf {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 30px;
+      align-items: start;
+      background: white;
+      border: 1px solid rgba(0,0,0,0.05);
+      border-radius: 24px;
+      padding: 34px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.04);
+    }
+    /* each row of covers sits on its own wooden ledge */
+    .shelf-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      align-items: end;
+      padding: 0 6px 14px;
+      position: relative;
+      margin-bottom: 26px;
+    }
+    .shelf-row::after {
+      content: '';
+      position: absolute;
+      left: -8px; right: -8px; bottom: 0;
+      height: 10px;
+      background: linear-gradient(#e2cdb2, #b3936d);
+      border-radius: 3px;
+      box-shadow: 0 8px 14px rgba(0,0,0,0.14);
+    }
+    .shelf-row:last-child { margin-bottom: 0; }
+
+    /* mini cover on the shelf */
+    .bk {
+      cursor: pointer;
+      border: none;
+      padding: 0;
+      background: none;
+      font-family: inherit;
+      display: block;
+      transition: transform 0.35s cubic-bezier(0.16,1,0.3,1);
+    }
+    .bk:hover { transform: translateY(-8px); }
+    .bk.active { transform: translateY(-12px); }
+    .bk-cover {
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      border-radius: 3px 6px 6px 3px;
+      position: relative;
+      overflow: hidden;
+      background: #efe7dc;
+      box-shadow: 2px 4px 12px rgba(0,0,0,0.22), inset -1px 0 2px rgba(255,255,255,0.25);
+    }
+    .bk-cover img, .bd-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .bk.active .bk-cover { box-shadow: 0 12px 26px rgba(0,0,0,0.3), inset 4px 0 6px -3px rgba(0,0,0,0.35); }
+    /* the binding strip on the left edge of every cover */
+    .bk-cn {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      line-height: 1.15;
+      letter-spacing: 0.06em;
+      z-index: 1;
+    }
+    .bk-en {
+      font-size: 0.5rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      opacity: 0.85;
+      z-index: 1;
+      line-height: 1.25;
+    }
+    .bk-rule { width: 26px; height: 1px; background: currentColor; opacity: 0.5; z-index: 1; }
+
+    .book-cats { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 22px; }
+    .book-cats span {
+      background: var(--cream);
+      color: var(--text-light);
+      padding: 4px 11px;
+      border-radius: 100px;
+      font-size: 0.7rem;
+      font-weight: 500;
+    }
+
+    /* right-hand detail panel */
+    .book-detail {
+      background: var(--charcoal);
+      border-radius: 16px;
+      padding: 26px;
+      color: #fff;
+      display: flex;
+      gap: 22px;
+      align-items: flex-start;
+      min-height: 260px;
+      position: sticky;
+      top: 100px;
+    }
+    .book-detail.empty { align-items: center; justify-content: center; text-align: center; }
+    .book-detail.empty .bd-placeholder { color: rgba(255,255,255,0.45); font-size: 0.9rem; }
+    /* the big cover shown in the detail panel */
+    .bd-cover {
+      width: 138px;
+      aspect-ratio: 2 / 3;
+      border-radius: 3px 7px 7px 3px;
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+      background: #efe7dc;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.45);
+    }
+    .bd-cover .bk-cn { font-size: 1.35rem; letter-spacing: 0.1em; }
+    .bd-cover .bk-en { font-size: 0.55rem; }
+    .bd-info { flex: 1; min-width: 0; }
+    .bd-info h4 { font-family: var(--font-display); font-size: 1.2rem; margin-bottom: 2px; color: #fff; line-height: 1.25; }
+    .bd-en-title { font-size: 0.82rem; opacity: 0.6; font-style: italic; margin-bottom: 6px; }
+    .bd-author { font-size: 0.78rem; opacity: 0.65; margin-bottom: 13px; }
+    .bd-desc { font-size: 0.84rem; line-height: 1.7; opacity: 0.88; margin-bottom: 15px; }
+    .bd-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .bd-tags span { background: rgba(255,255,255,0.12); color: #fff; padding: 3px 10px; border-radius: 100px; font-size: 0.68rem; }
+    @media (max-width: 900px) {
+      .bookshelf { grid-template-columns: 1fr; }
+      .book-detail { position: static; }
+    }
+    @media (max-width: 520px) {
+      .shelf-row { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      .book-detail { flex-direction: column; align-items: center; text-align: center; }
+      .bd-tags { justify-content: center; }
+    }
+
+    /* ===== SLIDE DECK CAROUSEL ===== */
+    .deck {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0f1220;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+      margin: 12px 0 4px;
+    }
+    .deck-track { display: flex; transition: transform 0.45s cubic-bezier(0.16,1,0.3,1); }
+    .deck-slide { min-width: 100%; }
+    .deck-slide img { width: 100%; display: block; }
+    .deck-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.45);
+      color: #fff;
+      border: none;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.25s;
+      z-index: 2;
+    }
+    .deck-arrow:hover { background: rgba(0,0,0,0.75); }
+    .deck-arrow.prev { left: 10px; }
+    .deck-arrow.next { right: 10px; }
+    .deck-count {
+      position: absolute;
+      bottom: 10px; right: 12px;
+      background: rgba(0,0,0,0.55);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 3px 10px;
+      border-radius: 100px;
+      z-index: 2;
+    }
+
     /* ========== CONTACT ========== */
     .contact-section {
       padding-bottom: 80px;
@@ -1371,6 +2074,59 @@
     .modal-body .proj-tech {
       margin-top: 8px;
     }
+    .modal-body h4 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      color: var(--charcoal);
+      margin-bottom: 6px;
+    }
+    .workflow-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin: 8px 0 4px;
+    }
+    .workflow-card {
+      background: white;
+      border: 1px solid rgba(0,0,0,0.06);
+      border-left: 3px solid var(--sage);
+      border-radius: 12px;
+      padding: 18px 20px;
+      transition: all 0.3s cubic-bezier(0.16,1,0.3,1);
+    }
+    .workflow-card:hover {
+      transform: translateX(4px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+    }
+    .wf-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--sage);
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+    }
+    .workflow-card p {
+      font-size: 0.82rem;
+      color: var(--text-light);
+      line-height: 1.65;
+      margin-bottom: 8px;
+    }
+    .workflow-card p:last-child { margin-bottom: 0; }
+    .wf-guardrails, .wf-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .wf-guardrails span, .wf-checks span {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      background: rgba(168,197,160,0.18);
+      color: #5a7a52;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
 
     @media (max-width: 768px) {
       .modal-content { max-height: 90vh; }
@@ -1402,7 +2158,7 @@
     <ul class="nav-links">
       <li><a href="#home" class="nav-link active">Home</a></li>
       <li><a href="#about" class="nav-link">About</a></li>
-      <li><a href="#journey" class="nav-link">Journey</a></li>
+      <li><a href="#journey" class="nav-link">Work</a></li>
       <li><a href="#projects" class="nav-link">Projects</a></li>
       <li><a href="#world" class="nav-link">My World</a></li>
       <li><a href="#contact" class="nav-link">Contact</a></li>
@@ -1416,7 +2172,7 @@
   <div class="mobile-menu" id="mobileMenu">
     <a href="#home" class="mobile-link">Home</a>
     <a href="#about" class="mobile-link">About</a>
-    <a href="#journey" class="mobile-link">Journey</a>
+    <a href="#journey" class="mobile-link">Work</a>
     <a href="#projects" class="mobile-link">Projects</a>
     <a href="#world" class="mobile-link">My World</a>
     <a href="#contact" class="mobile-link">Contact</a>
@@ -1466,22 +2222,22 @@
   <div class="marquee-strip">
     <div class="marquee-track">
       <span class="marquee-item"><span class="dot"></span>Data Science</span>
-      <span class="marquee-item"><span class="dot"></span>Econometrics</span>
+      <span class="marquee-item"><span class="dot"></span>Real-World Evidence</span>
+      <span class="marquee-item"><span class="dot"></span>Biostatistics</span>
       <span class="marquee-item"><span class="dot"></span>LLM & NLP</span>
+      <span class="marquee-item"><span class="dot"></span>Econometrics</span>
       <span class="marquee-item"><span class="dot"></span>Photography</span>
-      <span class="marquee-item"><span class="dot"></span>Product Thinking</span>
       <span class="marquee-item"><span class="dot"></span>AI Tools Explorer</span>
       <span class="marquee-item"><span class="dot"></span>Vibe Coding</span>
-      <span class="marquee-item"><span class="dot"></span>Video Editing</span>
       <!-- duplicate for seamless loop -->
       <span class="marquee-item"><span class="dot"></span>Data Science</span>
-      <span class="marquee-item"><span class="dot"></span>Econometrics</span>
+      <span class="marquee-item"><span class="dot"></span>Real-World Evidence</span>
+      <span class="marquee-item"><span class="dot"></span>Biostatistics</span>
       <span class="marquee-item"><span class="dot"></span>LLM & NLP</span>
+      <span class="marquee-item"><span class="dot"></span>Econometrics</span>
       <span class="marquee-item"><span class="dot"></span>Photography</span>
-      <span class="marquee-item"><span class="dot"></span>Product Thinking</span>
       <span class="marquee-item"><span class="dot"></span>AI Tools Explorer</span>
       <span class="marquee-item"><span class="dot"></span>Vibe Coding</span>
-      <span class="marquee-item"><span class="dot"></span>Video Editing</span>
     </div>
   </div>
 
@@ -1495,8 +2251,8 @@
             A curious mind at the intersection of <em>economics</em>, <em>math</em>, and <em>creativity</em>.
           </h2>
           <div class="about-bio reveal reveal-delay-1">
-            <p>I'm a junior at the University of Maryland studying AREC with a Mathematics double major, focused on Data Science and Product Management. I transferred from China Agricultural University (GPA 3.94) and currently hold a 4.0 at UMD.</p>
-            <p>Raised with Chinese roots and studying in the U.S., my dual cultural background lets me approach problems with diverse perspectives. I learn by building — applying stats and math to real-world challenges, with a goal of blending technical skills and business strategy in a Data Science career.</p>
+            <p>I'm a junior at the University of Maryland studying Agricultural & Resource Economics with a Mathematics double major, on a joint program with China Agricultural University (GPA 3.94). I focus on data science, statistics, and real-world evidence — and currently hold a 3.95 at UMD.</p>
+            <p>Growing up immersed in Chinese culture and pursuing my studies in the U.S., I bring two different frames of thinking to how I look at problems. I tend to learn best by doing and building things. Much of my growth comes from wrestling with messy, real-world data to figure out what it can tell us. That has played out across different settings: analyzing sentiment in finance-related social-media posts at ByteDance, sorting through clinical-related evidence at Bayer, and even tinkering on small personal apps in my own time.</p>
           </div>
         </div>
         <div class="about-right">
@@ -1505,25 +2261,47 @@
               <div class="card-icon">&#127891;</div>
               <h3>Education</h3>
               <p><strong>China Agricultural University</strong><br/>Agricultural & Forestry Economics<br/>GPA: 3.94 / 4.0 (Top 5%)<br/><span style="font-size:0.75rem;color:var(--text-lighter)">Sep 2023 - Jun 2025</span></p>
-              <p style="margin-top:12px"><strong>University of Maryland</strong><br/>AREC & Mathematics (Transfer)<br/>GPA: 4.0 / 4.0 | Junior<br/><span style="font-size:0.75rem;color:var(--text-lighter)">Sep 2025 - Present</span></p>
+              <p style="margin-top:12px"><strong>University of Maryland</strong><br/>Agricultural & Resource Economics · Math (double)<br/>Joint Program with CAU | GPA: 3.95 / 4.0<br/><span style="font-size:0.75rem;color:var(--text-lighter)">Sep 2025 - Jun 2027</span></p>
+              <p style="margin-top:12px"><strong>Harvard Summer School</strong><br/>Epidemiology & Biostatistics<br/><span style="font-size:0.75rem;color:var(--text-lighter)">Summer 2026</span></p>
               <p style="margin-top:12px"><strong>IELTS: 7.5</strong> | 1 year studying abroad<br/><span style="font-size:0.75rem;color:var(--text-lighter)">Fluent in English for work & communication</span></p>
               <p class="card-small">National Scholarship (Top 0.2%)</p>
             </div>
-            <div class="about-card reveal reveal-delay-1 tilt-card">
-              <div class="card-icon">&#128200;</div>
-              <h3>Focus Areas</h3>
-              <div class="tag-cloud">
-                <span>Data Science</span><span>Econometrics</span><span>NLP / LLM</span><span>Product Thinking</span><span>Visualization</span><span>ESG Analysis</span>
-              </div>
-            </div>
-            <div class="about-card reveal reveal-delay-2 tilt-card">
-              <div class="card-icon">&#128736;</div>
-              <h3>Tech Stack</h3>
-              <div class="tech-pills">
-                <span class="pill">Python</span><span class="pill">R</span><span class="pill">SQL</span><span class="pill">C</span><span class="pill">Excel</span><span class="pill">Tableau</span><span class="pill">LaTeX</span><span class="pill">Canva</span><span class="pill">Photoshop</span>
-              </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-tools">
+        <!-- Focus Areas = a big magnifying glass -->
+        <div class="tool-block magnifier-tool interactive-card reveal" onclick="this.classList.toggle('open')" role="button" tabindex="0" aria-label="Magnify my focus areas">
+          <div class="magnifier">
+            <div class="mag-handle"></div>
+            <div class="mag-lens"><span class="mag-q">?</span></div>
+            <div class="mag-burst">
+              <span class="burst-tag">Data Science</span>
+              <span class="burst-tag">Health Data Science</span>
+              <span class="burst-tag">Real-World Evidence</span>
+              <span class="burst-tag">Biostatistics</span>
+              <span class="burst-tag">Econometrics</span>
+              <span class="burst-tag">Data Visualization</span>
             </div>
           </div>
+          <div class="tool-label">Focus Areas</div>
+          <div class="tool-hint">Tap the lens — watch them pop out</div>
+        </div>
+
+        <!-- Tech Stack = a toolbox that opens -->
+        <div class="tool-block toolbox-tool interactive-card reveal reveal-delay-1" onclick="this.classList.toggle('open')" role="button" tabindex="0" aria-label="Open my toolbox">
+          <div class="toolbox">
+            <div class="tb-tools">
+              <span class="pill">Python</span><span class="pill">R</span><span class="pill">SAS</span><span class="pill">SQL</span><span class="pill">C</span><span class="pill">Excel</span><span class="pill">Tableau</span><span class="pill">LaTeX</span><span class="pill">Canva</span><span class="pill">Photoshop</span>
+            </div>
+            <div class="tb-box">
+              <div class="tb-base"></div>
+              <div class="tb-lid"></div>
+            </div>
+          </div>
+          <div class="tool-label">Tech Stack</div>
+          <div class="tool-hint">Tap to open the toolbox</div>
         </div>
       </div>
     </div>
@@ -1533,32 +2311,140 @@
   <!-- ====== JOURNEY ====== -->
   <section id="journey" class="section journey-section">
     <div class="container">
-      <div class="section-label reveal"><span>02</span> My Journey</div>
-      <h2 class="section-heading reveal">Where I've been, what I've built.</h2>
+      <div class="section-label reveal"><span>02</span> Work Experience</div>
+      <h2 class="section-heading reveal">Where I've worked, what I've built.</h2>
 
       <div class="timeline">
         <div class="timeline-line"></div>
 
+        <!-- Bayer (newest) -->
         <div class="tl-item tl-left reveal">
-          <div class="tl-card">
-            <div class="tl-date">Jun - Aug 2025</div>
-            <div class="tl-company">ByteDance (Douyin Group)</div>
-            <div class="tl-role">Data Science Analyst Intern</div>
-            <p>Built an LLM-based sentiment analysis system for the "Macro Daily" project, processing 3,000+ macroeconomic articles. Analyzed TikTok Shop creator efficiency across 50,000 top creators. Automated qualitative survey analysis with Python & LLMs.</p>
-            <div class="tl-tags"><span>LLM</span><span>Python</span><span>R</span><span>NLP</span></div>
+          <div class="tl-card" onclick="openModal('modal-bayer')">
+            <div class="tl-logo">
+              <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bayer">
+                <circle cx="50" cy="50" r="47" fill="none" stroke="#66B512" stroke-width="3.4"/>
+                <g fill="#00617F" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">
+                  <text x="15" y="56">B</text><text x="32.5" y="56">A</text><text x="50" y="56">Y</text><text x="67.5" y="56">E</text><text x="85" y="56">R</text>
+                  <text x="50" y="24">B</text><text x="50" y="40">A</text><text x="50" y="72">E</text><text x="50" y="88">R</text>
+                </g>
+              </svg>
+            </div>
+            <span class="tl-badge" style="background:#66B512">Real-World Evidence</span>
+            <div class="tl-date">May - Aug 2026 · Beijing</div>
+            <div class="tl-company">Bayer</div>
+            <div class="tl-role">Real World Evidence Intern</div>
+            <p>Medical Affairs (BCN-PHCN-MA-EGSO).</p>
+            <div class="tl-tags"><span>RWE</span><span>AI-Assisted Workflows</span><span>Cohort Design</span></div>
+            <div class="tl-open-cue">Click to open &rarr;</div>
           </div>
         </div>
 
+        <!-- ByteDance -->
         <div class="tl-item tl-right reveal">
-          <div class="tl-card">
-            <div class="tl-date">Jan - Feb 2025</div>
-            <div class="tl-company">COFCO Futures Co., Ltd.</div>
-            <div class="tl-role">Industry Analysis Intern</div>
-            <p>Agricultural futures research on corn & soybean price trends. Data cleaning, volatility modeling, and visualization using Excel and Python.</p>
-            <div class="tl-tags"><span>Futures</span><span>Modeling</span><span>Python</span></div>
+          <div class="tl-card" onclick="openModal('modal-bytedance')">
+            <div class="tl-logo">
+              <svg viewBox="0 0 260 46" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ByteDance">
+                <g fill="#325AB4">
+                  <rect x="2" y="10" width="5.5" height="26" rx="2.6"/>
+                  <rect x="14" y="3" width="5.5" height="40" rx="2.6"/>
+                  <rect x="26" y="14" width="5.5" height="18" rx="2.6"/>
+                  <rect x="38" y="7" width="5.5" height="32" rx="2.6"/>
+                </g>
+                <text x="54" y="33" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="25" fill="#2D2D2D">ByteDance</text>
+              </svg>
+            </div>
+            <span class="tl-badge" style="background:#111">Data Science</span>
+            <div class="tl-date">Jun - Aug 2025 · Beijing</div>
+            <div class="tl-company">ByteDance</div>
+            <div class="tl-role">Data Science Analyst Intern</div>
+            <p>Data Science Department.</p>
+            <div class="tl-tags"><span>LLM</span><span>Python</span><span>R</span><span>NLP</span></div>
+            <div class="tl-open-cue">Click to open &rarr;</div>
           </div>
         </div>
 
+        <!-- COFCO -->
+        <div class="tl-item tl-left reveal">
+          <div class="tl-card" onclick="openModal('modal-cofco')">
+            <div class="tl-logo">
+              <svg viewBox="0 0 175 44" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="COFCO">
+                <text x="0" y="35" font-family="Arial Black, Arial, sans-serif" font-weight="800" font-size="36" letter-spacing="1" fill="#EA5504">COFCO</text>
+              </svg>
+            </div>
+            <span class="tl-badge" style="background:#EA5504">Futures</span>
+            <div class="tl-date">Jan - Feb 2025 · Beijing</div>
+            <div class="tl-company">COFCO Futures</div>
+            <div class="tl-role">Industry Analysis Intern</div>
+            <p>Agricultural futures research on corn and soybean price trends.</p>
+            <div class="tl-tags"><span>Futures</span><span>Volatility</span><span>Python</span></div>
+            <div class="tl-open-cue">Click to open &rarr;</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== WORK MODALS ===== -->
+      <div class="modal-overlay" id="modal-bayer" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+          <button class="modal-close" onclick="closeModal(event, true)">&times;</button>
+          <div class="modal-header" style="background: linear-gradient(135deg, #66B512, #00617F)">
+            <div class="modal-icon">&#129516;</div>
+            <h2>Bayer China</h2>
+            <p class="modal-subtitle">Real World Evidence Intern | Medical Affairs (BCN-PHCN-MA-EGSO) | May 2026 - Aug 2026</p>
+          </div>
+          <div class="modal-body">
+            <h3>What I Worked On</h3>
+            <ul>
+              <li>Supported a claims-based stroke real-world evidence study by translating the research question into cohort inclusion and exclusion criteria and reviewing variable definitions, availability, and gaps in disease severity and clinical measures.</li>
+              <li>Developed three AI-assisted workflow prototypes for medical and regulatory documents, structuring unstructured study information and adding missing-field validation, conflict checks, template-version control, and review checkpoints for an expert to sign off on.</li>
+              <li>Applied the workflows to IIR contract drafting, protocol and contract comparison with Excel review tables, and Human Genetic Resources application drafts, with outputs designed for expert review rather than autonomous clinical or regulatory decision-making.</li>
+            </ul>
+            <h3>Focus</h3>
+            <div class="proj-tech"><span>Real-World Evidence</span><span>AI-Assisted Workflows</span><span>Cohort Design</span><span>Regulatory Documents</span><span>Excel</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-overlay" id="modal-bytedance" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+          <button class="modal-close" onclick="closeModal(event, true)">&times;</button>
+          <div class="modal-header" style="background: linear-gradient(135deg, #325AB4, #6C8FD6)">
+            <div class="modal-icon">&#128202;</div>
+            <h2>ByteDance</h2>
+            <p class="modal-subtitle">Data Science Analyst Intern | Data Science Department | Jun - Aug 2025</p>
+          </div>
+          <div class="modal-body">
+            <h3>What I Worked On</h3>
+            <ul>
+              <li>Developed and implemented an LLM-based sentiment analysis and quantitative scoring system for the "Macro Daily" Feishu Push Assistant project, optimizing prompt configurations through multi-version comparison; processed and analyzed over 3,000 macroeconomic articles, generating monthly sentiment trend charts and thematic heatmaps to provide automated analytical support for the Strategy Team.</li>
+              <li>Assisted in preparing the Macroeconomic Monthly Report, using the internal BI tool "Fengshen" to create visual dashboards; conducted focused analysis on trade, total social financing (TSF), and money supply (M1, M2).</li>
+              <li>TTS US Creator Efficiency Analysis: analyzed data from the top 50,000 TikTok Shop creators (covering 88% of total traffic) using R; identified low-efficiency creators (12.2% of traffic contributing only 0.5% GMV) and proposed optimization insights.</li>
+              <li>Analyzing Open-Ended Survey Responses with LLMs: collaborated on Python scripts to automate qualitative survey text analysis, improving user research workflow efficiency.</li>
+            </ul>
+            <h3>Focus</h3>
+            <div class="proj-tech"><span>LLM</span><span>Python</span><span>R</span><span>NLP</span><span>BI Dashboards</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-overlay" id="modal-cofco" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+          <button class="modal-close" onclick="closeModal(event, true)">&times;</button>
+          <div class="modal-header" style="background: linear-gradient(135deg, #EA5504, #FFB347)">
+            <div class="modal-icon">&#127806;</div>
+            <h2>COFCO Futures Co., Ltd.</h2>
+            <p class="modal-subtitle">Industry Analysis Intern | Jan - Feb 2025</p>
+          </div>
+          <div class="modal-body">
+            <h3>What I Worked On</h3>
+            <ul>
+              <li>Assisted in agricultural futures research focusing on corn and soybean price trends.</li>
+              <li>Conducted data cleaning, volatility modeling, and visualization using Excel and Python for annual final internal presentation.</li>
+              <li>Participated in daily briefings and internal workshops on market risk management and data analytics.</li>
+            </ul>
+            <h3>Focus</h3>
+            <div class="proj-tech"><span>Futures Research</span><span>Volatility Modeling</span><span>Python</span><span>Excel</span></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -1588,6 +2474,43 @@
             <h3>LLM-Based Macro Sentiment Analysis</h3>
             <p>Built an automated pipeline that processes macroeconomic articles through prompt-engineered LLMs, generating sentiment scores and thematic heatmaps.</p>
             <div class="proj-tech"><span>Python</span><span>LLM</span><span>Prompt Engineering</span><span>NLP</span></div>
+            <div class="proj-cta">Click to explore &rarr;</div>
+          </div>
+        </div>
+
+        <div class="proj-card reveal tilt-card" onclick="openModal('modal-bayerai')">
+          <div class="proj-visual" style="--grad: linear-gradient(135deg, #66B512 0%, #00617F 100%)">
+            <div class="proj-visual-inner">
+              <div class="proj-icon-big">&#129302;&#129658;</div>
+              <div class="proj-diagram">
+                <span>Unstructured</span>
+                <span class="arrow">&rarr;</span>
+                <span>AI + Human</span>
+                <span class="arrow">&rarr;</span>
+                <span>Review-ready</span>
+              </div>
+            </div>
+          </div>
+          <div class="proj-info">
+            <div class="proj-category">Bayer · Applied AI</div>
+            <h3>AI-Assisted Drafting for Medical &amp; Regulatory Documents</h3>
+            <p>Three separate tools that turn unstructured study information into structured drafts, each with its own checks, and each written to be reviewed and approved by an expert.</p>
+            <div class="proj-tech"><span>LLM Workflows</span><span>Validation</span><span>RWE</span><span>Compliance</span></div>
+            <div class="proj-cta">Click to explore &rarr;</div>
+          </div>
+        </div>
+
+        <div class="proj-card reveal tilt-card" onclick="openModal('modal-nhanes')">
+          <div class="proj-visual" style="--grad: linear-gradient(135deg, #A51C30 0%, #E57373 100%)">
+            <div class="proj-visual-inner">
+              <div class="proj-icon-big">&#129656;</div>
+            </div>
+          </div>
+          <div class="proj-info">
+            <div class="proj-category">Harvard Summer School · Biostatistics</div>
+            <h3>Hypertension & Kidney Health (NHANES)</h3>
+            <p>Logistic regression on 7,719 adults: hypertension linked to 3.17× the odds of weak/failing kidneys, adjusting for age and sex.</p>
+            <div class="proj-tech"><span>Logistic Regression</span><span>Epidemiology</span><span>NHANES</span></div>
             <div class="proj-cta">Click to explore &rarr;</div>
           </div>
         </div>
@@ -1631,8 +2554,23 @@
           <div class="proj-info">
             <div class="proj-category">Time-Series / Machine Learning</div>
             <h3>Seasonal Precipitation Modeling</h3>
-            <p>LSTM vs SARIMA vs BSTS: predicting extreme rainfall in California's Central Valley for agricultural planning.</p>
+            <p>ARIMA vs SARIMA vs LSTM vs BSTS: forecasting seasonal precipitation in California & Florida for agricultural risk management.</p>
             <div class="proj-tech"><span>Python</span><span>LSTM</span><span>SARIMA</span><span>BSTS</span></div>
+            <div class="proj-cta">Click to explore &rarr;</div>
+          </div>
+        </div>
+
+        <div class="proj-card reveal tilt-card" onclick="openModal('modal-csi')">
+          <div class="proj-visual" style="--grad: linear-gradient(135deg, #F0A500 0%, #FF8C6B 100%)">
+            <div class="proj-visual-inner">
+              <div class="proj-icon-big">&#128202;</div>
+            </div>
+          </div>
+          <div class="proj-info">
+            <div class="proj-category">Undergraduate Research · Project Leader</div>
+            <h3>CSI Cloud Computing Index Fund</h3>
+            <p>Led a 4-person team modeling the mid-term investment value of cloud-computing funds with OLS, Ridge & Lasso regressions.</p>
+            <div class="proj-tech"><span>Python</span><span>OLS / Ridge / Lasso</span><span>Time Series</span></div>
             <div class="proj-cta">Click to explore &rarr;</div>
           </div>
         </div>
@@ -1645,7 +2583,7 @@
           <div class="modal-header" style="background: linear-gradient(135deg, #FF8C6B, #FFB347)">
             <div class="modal-icon">&#129302;</div>
             <h2>LLM-Based Macro Sentiment Analysis</h2>
-            <p class="modal-subtitle">ByteDance (Douyin Group) | Jun - Aug 2025</p>
+            <p class="modal-subtitle">ByteDance | Data Science Department | Jun - Aug 2025</p>
           </div>
           <div class="modal-body">
             <h3>Taking Initiative & Solving Bottlenecks</h3>
@@ -1687,6 +2625,11 @@
             </ul>
             <h3>Why This Matters to Me</h3>
             <p>This project represents my capability to manage the entire data science lifecycle, not just the final modeling stage. It demonstrates the technical resilience to wrangle unstructured information into clean, analytical format, and translate chaotic real-world data into clear, policy-relevant economic insights.</p>
+            <h3>Project Walkthrough</h3>
+            <video controls preload="metadata" playsinline style="width:100%;border-radius:12px;margin:12px 0;box-shadow:0 4px 16px rgba(0,0,0,0.1);background:#000">
+              <source src="images/air-quality-housing.mp4" type="video/mp4"/>
+              Your browser doesn't support embedded video. <a href="images/air-quality-housing.mp4">Download it here</a>.
+            </video>
             <h3>Tech Stack</h3>
             <div class="proj-tech"><span>R</span><span>tidyverse</span><span>OLS Regression</span><span>Data Visualization</span><span>Econometrics</span></div>
           </div>
@@ -1699,19 +2642,19 @@
           <div class="modal-header" style="background: linear-gradient(135deg, #C3F0CA, #70C1B3)">
             <div class="modal-icon">&#128218;</div>
             <h2>GRE Prep Web App</h2>
-            <p class="modal-subtitle">Product Thinking & Willing to Try</p>
+            <p class="modal-subtitle">Product Thinking &amp; Willing to Try</p>
           </div>
           <div class="modal-body">
             <h3>Born from Personal Frustration</h3>
             <p>As a non-native speaker preparing for the GRE, I found that existing tools to learn vocabularies were rigid. Traditional PDFs lacked interactivity, and mainstream apps didn't allow me to upload my own custom vocabulary lists.</p>
-            <p>Instead of waiting for a better tool, I decided to build one: a web app designed to help non-native speakers master GRE synonyms. I adopted a Product Manager mindset, identified a specific gap in the market for international students, and leveraged AI-assisted coding ("vibe coding") to rapidly prototype and deploy it.</p>
+            <p>Instead of waiting for a better tool, I decided to build one: a web app designed to help non-native speakers master GRE synonyms. I adopted a Product Manager mindset, identified a specific gap in the market for international students, and leveraged AI-assisted coding to rapidly prototype and deploy it.</p>
             <h3>Key Features</h3>
             <ul>
-              <li><strong>Smart Dashboard:</strong> Progress tracking with daily/cumulative word counts, auto-resetting daily counter</li>
-              <li><strong>AI-Powered Story Generator:</strong> Creates short narratives using your recently studied words with customizable themes (e.g., "Harry Potter style")</li>
-              <li><strong>Smart Excel Import:</strong> Upload custom .xlsx vocabulary files, no dependence on pre-built lists</li>
+              <li><strong>Smart Dashboard:</strong> Progress tracking with daily and cumulative word counts, plus an auto-resetting daily counter</li>
+              <li><strong>AI-Powered Story Generator:</strong> Creates short narratives using your recently studied words with customizable themes</li>
+              <li><strong>Smart Excel Import:</strong> Upload custom .xlsx vocabulary files, with no dependence on pre-built lists</li>
               <li><strong>Immersive Flashcards:</strong> 3D flip card interface with star-marking for difficult words</li>
-              <li><strong>Privacy First:</strong> BYOK (Bring Your Own Key) system: API keys stored locally, never transmitted</li>
+              <li><strong>Privacy First:</strong> A bring-your-own-key system where API keys stay in your browser and are never transmitted</li>
             </ul>
             <h3>App Screenshots</h3>
             <img src="images/gre-prep-screenshot.png" alt="GRE Prep Web App Screenshots" style="width:100%;border-radius:12px;margin:12px 0;box-shadow:0 4px 16px rgba(0,0,0,0.1)"/>
@@ -1760,6 +2703,131 @@
             <p style="font-size:0.75rem;color:var(--text-lighter)">Click to view full size</p>
             <h3>Tech Stack</h3>
             <div class="proj-tech"><span>Python</span><span>LSTM</span><span>BSTS</span><span>SARIMA</span><span>ARIMA</span><span>NumPy</span><span>TensorFlow</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-overlay" id="modal-bayerai" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+          <button class="modal-close" onclick="closeModal(event, true)">&times;</button>
+          <div class="modal-header" style="background: linear-gradient(135deg, #66B512, #00617F)">
+            <div class="modal-icon">&#129302;</div>
+            <h2>AI-Assisted Drafting for Medical &amp; Regulatory Documents</h2>
+            <p class="modal-subtitle">Bayer · Medical Affairs | May - Aug 2026</p>
+          </div>
+          <div class="modal-body">
+            <h3>Overview</h3>
+            <p>At Bayer I built three AI-assisted workflow prototypes for medical and regulatory documents. Each one takes study information that arrives as loose, unstructured text and turns it into a structured draft that an expert then reviews and signs off on.</p>
+
+            <h3>Three Separate Tools</h3>
+            <p>These are three different tools for three different jobs. They do not share a pipeline, and each one needed its own logic and its own checks.</p>
+            <div class="workflow-grid">
+              <div class="workflow-card">
+                <div class="wf-num">TOOL 01</div>
+                <h4>IIR Contract Drafting</h4>
+                <p>Turns scattered study information into a consistent IIR contract draft, so the reviewer starts from a complete, correctly formatted document instead of a blank page.</p>
+                <div class="wf-checks"><span>Missing-field validation</span><span>Template-version control</span></div>
+              </div>
+              <div class="workflow-card">
+                <div class="wf-num">TOOL 02</div>
+                <h4>Protocol and Contract Comparison</h4>
+                <p>Reads a protocol against its contract and produces an <strong>Excel review table</strong> so a person can work through the mismatches line by line.</p>
+                <div class="wf-checks"><span>Conflict checks</span><span>Side-by-side review table</span></div>
+              </div>
+              <div class="workflow-card">
+                <div class="wf-num">TOOL 03</div>
+                <h4>Human Genetic Resources Applications</h4>
+                <p>Assembles HGR application drafts from unstructured inputs and surfaces anything missing or contradictory before the draft reaches a regulatory reviewer.</p>
+                <div class="wf-checks"><span>Missing-field validation</span><span>Manual review checkpoints</span></div>
+              </div>
+            </div>
+
+            <h3>Tech & Focus</h3>
+            <div class="proj-tech"><span>LLM Workflows</span><span>Prompt Engineering</span><span>Validation Logic</span><span>Real-World Evidence</span><span>Compliance</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-overlay" id="modal-nhanes" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+          <button class="modal-close" onclick="closeModal(event, true)">&times;</button>
+          <div class="modal-header" style="background: linear-gradient(135deg, #A51C30, #E57373)">
+            <div class="modal-icon">&#129656;</div>
+            <h2>Hypertension & Kidney Health in NHANES</h2>
+            <p class="modal-subtitle">Harvard Summer School · Epidemiology & Biostatistics | Course Project | Jul 2026</p>
+          </div>
+          <div class="modal-body">
+            <h3>The Question</h3>
+            <p>Analyzed an NHANES-derived dataset of <strong>7,719 adults</strong> to investigate the association between self-reported hypertension and weak or failing kidney function, with age and sex considered as potential confounders.</p>
+            <h3>Method</h3>
+            <ul>
+              <li>Applied <strong>t-tests, chi-square tests, and multivariable logistic regression</strong></li>
+              <li>Adjusted for age and sex to isolate the association</li>
+              <li>Critically evaluated confounding, self-report bias, and the limits of causal inference in a cross-sectional design</li>
+            </ul>
+            <h3>Key Finding</h3>
+            <p>After adjusting for age and sex, participants with hypertension had <strong>3.17× the odds</strong> of weak or failing kidneys (95% CI: 2.30 - 4.41) — a strong, statistically significant association.</p>
+            <h3>Research Poster</h3>
+            <img src="images/projects/nhanes-poster.jpg" alt="NHANES hypertension and kidney health poster" style="width:100%;border-radius:12px;margin:12px 0;box-shadow:0 4px 16px rgba(0,0,0,0.1);cursor:zoom-in" onclick="window.open('images/projects/nhanes-poster.pdf','_blank')"/>
+            <p style="font-size:0.75rem;color:var(--text-lighter)">Click the poster to open the full-size PDF</p>
+            <h3>Tech & Focus</h3>
+            <div class="proj-tech"><span>Logistic Regression</span><span>Epidemiology</span><span>Biostatistics</span><span>NHANES</span><span>R / SAS</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-overlay" id="modal-csi" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+          <button class="modal-close" onclick="closeModal(event, true)">&times;</button>
+          <div class="modal-header" style="background: linear-gradient(135deg, #F0A500, #FF8C6B)">
+            <div class="modal-icon">&#128202;</div>
+            <h2>CSI Cloud Computing Index Fund</h2>
+            <p class="modal-subtitle">Undergraduate Research Project (School-Level) · Project Leader | Sep 2024 - Jun 2025</p>
+          </div>
+          <div class="modal-body">
+            <h3>What I Led</h3>
+            <ul>
+              <li>Led a <strong>4-member research team</strong> studying the mid-term investment potential of cloud-computing industry funds</li>
+              <li>Built a time-series database of 6-month fund NAV, volume, and volatility</li>
+              <li>Applied regression models (<strong>OLS, Ridge, and Lasso</strong>) and correlation analysis</li>
+              <li>Handled data cleaning and visualization in Python (pandas, statsmodels, matplotlib, seaborn)</li>
+            </ul>
+            <h3>Final Presentation</h3>
+            <div class="deck" data-index="0">
+              <div class="deck-track">
+                <div class="deck-slide"><img src="images/projects/csi-slide-01.jpg" alt="Slide 1" loading="lazy"/></div>
+                <div class="deck-slide"><img src="images/projects/csi-slide-02.jpg" alt="Slide 2" loading="lazy"/></div>
+                <div class="deck-slide"><img src="images/projects/csi-slide-03.jpg" alt="Slide 3" loading="lazy"/></div>
+                <div class="deck-slide"><img src="images/projects/csi-slide-04.jpg" alt="Slide 4" loading="lazy"/></div>
+                <div class="deck-slide"><img src="images/projects/csi-slide-05.jpg" alt="Slide 5" loading="lazy"/></div>
+                <div class="deck-slide"><img src="images/projects/csi-slide-06.jpg" alt="Slide 6" loading="lazy"/></div>
+                <div class="deck-slide"><img src="images/projects/csi-slide-07.jpg" alt="Slide 7" loading="lazy"/></div>
+                <div class="deck-slide"><img src="images/projects/csi-slide-08.jpg" alt="Slide 8" loading="lazy"/></div>
+                <div class="deck-slide"><img src="images/projects/csi-slide-09.jpg" alt="Slide 9" loading="lazy"/></div>
+                <div class="deck-slide"><img src="images/projects/csi-slide-10.jpg" alt="Slide 10" loading="lazy"/></div>
+                <div class="deck-slide"><img src="images/projects/csi-slide-11.jpg" alt="Slide 11" loading="lazy"/></div>
+                <div class="deck-slide"><img src="images/projects/csi-slide-12.jpg" alt="Slide 12" loading="lazy"/></div>
+                <div class="deck-slide"><img src="images/projects/csi-slide-13.jpg" alt="Slide 13" loading="lazy"/></div>
+                <div class="deck-slide"><img src="images/projects/csi-slide-14.jpg" alt="Slide 14" loading="lazy"/></div>
+                <div class="deck-slide"><img src="images/projects/csi-slide-15.jpg" alt="Slide 15" loading="lazy"/></div>
+                <div class="deck-slide"><img src="images/projects/csi-slide-16.jpg" alt="Slide 16" loading="lazy"/></div>
+                <div class="deck-slide"><img src="images/projects/csi-slide-17.jpg" alt="Slide 17" loading="lazy"/></div>
+                <div class="deck-slide"><img src="images/projects/csi-slide-18.jpg" alt="Slide 18" loading="lazy"/></div>
+                <div class="deck-slide"><img src="images/projects/csi-slide-19.jpg" alt="Slide 19" loading="lazy"/></div>
+                <div class="deck-slide"><img src="images/projects/csi-slide-20.jpg" alt="Slide 20" loading="lazy"/></div>
+                <div class="deck-slide"><img src="images/projects/csi-slide-21.jpg" alt="Slide 21" loading="lazy"/></div>
+                <div class="deck-slide"><img src="images/projects/csi-slide-22.jpg" alt="Slide 22" loading="lazy"/></div>
+                <div class="deck-slide"><img src="images/projects/csi-slide-23.jpg" alt="Slide 23" loading="lazy"/></div>
+                <div class="deck-slide"><img src="images/projects/csi-slide-24.jpg" alt="Slide 24" loading="lazy"/></div>
+                <div class="deck-slide"><img src="images/projects/csi-slide-25.jpg" alt="Slide 25" loading="lazy"/></div>
+              </div>
+              <button class="deck-arrow prev" onclick="deckNav(this,-1)" aria-label="Previous slide">&#8249;</button>
+              <button class="deck-arrow next" onclick="deckNav(this,1)" aria-label="Next slide">&#8250;</button>
+              <div class="deck-count"><span class="deck-now">1</span> / 25</div>
+            </div>
+            <p style="font-size:0.75rem;color:var(--text-lighter);margin-top:8px">Use the arrows to flip through all 25 slides, or <a href="images/projects/csi-urp-report.pdf" target="_blank" rel="noopener" style="color:var(--coral-deep);font-weight:600">open the full deck as a PDF</a>.</p>
+            <h3>Tech & Focus</h3>
+            <div class="proj-tech"><span>Python</span><span>OLS / Ridge / Lasso</span><span>statsmodels</span><span>Time Series</span></div>
           </div>
         </div>
       </div>
@@ -1903,7 +2971,64 @@
         </div>
       </div>
 
-      <div class="world-quote reveal">
+      <!-- 人生之书 · Reading bookshelf -->
+      <div class="reading-block world-subblock reveal">
+        <h3 class="world-subhead">&#128214; Reading</h3>
+        <p class="world-subsub">Cultivating my thought and expanding the horizons of my world. Click a cover to see why it stuck with me.</p>
+        <div class="bookshelf">
+          <div class="shelf-col">
+            <div class="shelf-row" id="shelfRow1"></div>
+            <div class="shelf-row" id="shelfRow2"></div>
+            <div class="book-cats">
+              <span>Classic Literature</span><span>History</span><span>Feminism</span><span>Psychology</span><span>Philosophy</span><span>Non-fiction</span><span>Science Fiction</span><span>Popular Science</span>
+            </div>
+          </div>
+          <div class="book-detail empty" id="bookDetail">
+            <p class="bd-placeholder">Click a book cover to see details &rarr;</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fun Facts -->
+      <div class="world-subblock reveal">
+        <h3 class="world-subhead">&#10024; Fun Facts About Me</h3>
+        <div class="facts-list">
+          <div class="fact-row reveal">
+            <span class="fact-emoji">&#129517;</span>
+            <p class="fact-text"><strong>I wear heat patches in air-conditioned rooms.</strong><br/>I have IBS, so even in the middle of summer, you might find me in a freezing room with a heat patch stuck to my lower back. It looks a little strange, but my stomach seems to approve.</p>
+          </div>
+          <div class="fact-row reveal reveal-delay-1">
+            <span class="fact-emoji">&#128138;</span>
+            <p class="fact-text"><strong>I know a suspicious amount about acupuncture points.</strong><br/>I love exploring traditional Chinese medicine, acupuncture, and different pressure points. Whenever my body complains, I somehow end up researching which point I&rsquo;m supposed to press.</p>
+          </div>
+          <div class="fact-row reveal">
+            <span class="fact-emoji">&#128221;</span>
+            <p class="fact-text"><strong>I&rsquo;m trying to be an IELTS blogger while still working on my own English.</strong><br/>I share my English-learning experiences on Xiaohongshu, even though I definitely don&rsquo;t consider myself an English expert yet.</p>
+          </div>
+          <div class="fact-row reveal reveal-delay-1">
+            <span class="fact-emoji">&#127837;</span>
+            <p class="fact-text"><strong>I genuinely enjoy eating alone.</strong><br/>Shanghai cuisine and Japanese food are my favorites, and during holidays I love searching all over Beijing for new restaurants. A table for one is actually my ideal plan.</p>
+          </div>
+          <div class="fact-row reveal">
+            <span class="fact-emoji">&#127872;</span>
+            <p class="fact-text"><strong>Perler beads are my newest obsession.</strong><br/>Placing hundreds of tiny beads one by one somehow puts me into a flow state. It&rsquo;s probably the closest I get to meditation.</p>
+          </div>
+          <div class="fact-row reveal reveal-delay-1">
+            <span class="fact-emoji">&#129528;</span>
+            <p class="fact-text"><strong>I take plush toys very seriously.</strong><br/>I especially love ones with super soft, realistic fur. If there&rsquo;s a plush toy nearby, I will probably touch it before I even realize what I&rsquo;m doing.</p>
+          </div>
+          <div class="fact-row reveal">
+            <span class="fact-emoji">&#129338;</span>
+            <p class="fact-text"><strong>I keep trying to become a sports person.</strong><br/>I&rsquo;ve tried figure skating, skiing, running, working out, and most recently, climbing. I&rsquo;m not naturally athletic or particularly consistent, but apparently I refuse to give up.</p>
+          </div>
+          <div class="fact-row reveal reveal-delay-1">
+            <span class="fact-emoji">&#127834;</span>
+            <p class="fact-text"><strong>My favorite dish is still my grandpa&rsquo;s braised eggplant.</strong><br/>I&rsquo;ve tried plenty of good food, but nothing has beaten the braised eggplant my grandpa used to make for me when I was little.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="world-quote reveal world-subblock">
         <blockquote>
           "I don't need to master everything. I just need to stay curious enough to keep trying."
         </blockquote>
@@ -1981,6 +3106,111 @@
       });
     });
 
+
+    // ========== INTERACTIVE CARDS (keyboard) ==========
+    document.querySelectorAll('.interactive-card').forEach(card => {
+      card.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          card.classList.toggle('open');
+        }
+      });
+    });
+
+    // ========== READING BOOKSHELF (人生之书) ==========
+    const books = [
+      { cn: '红楼梦', img: 'images/books/01-hongloumeng.jpg', en: 'Dream of the Red Chamber', t: 'Dream of the Red Chamber', a: 'Cao Xueqin',
+        bg: 'linear-gradient(150deg, #9E2A38, #6E1622)', fg: '#F5D9A8',
+        d: 'The great Chinese classic. It showed me that the rise and fall of a person or a family is usually tied to the times they live in, rather than to any individual cause.',
+        tags: ['Classic Literature'] },
+      { cn: '南渡北归', img: 'images/books/02-nandubeigui.jpg', en: 'South Crossing, North Return', t: 'South Crossing, North Return', a: 'Yue Nan',
+        bg: 'linear-gradient(150deg, #4A5C6E, #232F3C)', fg: '#E8DCC4',
+        d: 'The story of Chinese scholars during the war years. Reading how they kept teaching and researching while everything around them fell apart gave me a very different sense of what dedication means.',
+        tags: ['History'] },
+      { cn: '始于极限', img: 'images/books/03-shiyujixian.jpg', en: 'Beginning from the Limit', t: 'Beginning from the Limit', a: 'Chizuko Ueno & Suzuki Suzumi',
+        bg: 'linear-gradient(150deg, #D94F70, #A32B52)', fg: '#FFF0F3',
+        d: 'A correspondence between two women who disagree honestly with each other. I love that it argues without pretending to reach an easy answer.',
+        tags: ['Feminism'] },
+      { cn: '被讨厌的勇气', img: 'images/books/04-courage.jpg', en: 'The Courage to Be Disliked', t: 'The Courage to Be Disliked', a: 'Ichiro Kishimi & Fumitake Koga',
+        bg: 'linear-gradient(150deg, #3E7CB1, #1F4E79)', fg: '#EAF4FF',
+        d: 'Adlerian psychology in the form of a dialogue. It made me rethink how much of my life I was arranging around other people\'s approval.',
+        tags: ['Psychology'] },
+      { cn: '当下的力量', img: 'images/books/05-powerofnow.jpg', en: 'The Power of Now', t: 'The Power of Now', a: 'Eckhart Tolle',
+        bg: 'linear-gradient(150deg, #4E8D7C, #24544A)', fg: '#F2EAD3',
+        d: 'A book I return to when my head is too loud. Its reminder to stay in the present is simple, and much harder to practise than to read.',
+        tags: ['Philosophy'] },
+      { cn: '看见', img: 'images/books/06-kanjian.jpg', en: 'Insight', t: 'Insight', a: 'Chai Jing',
+        bg: 'linear-gradient(150deg, #8C8279, #4F4943)', fg: '#F7F3EC',
+        d: 'A journalist writing honestly about the people she reported on and about her own mistakes. It shaped how I think about seeing people clearly instead of conveniently.',
+        tags: ['Non-fiction'] },
+      { cn: '北京折叠', img: 'images/books/07-beijingzhedie.jpg', en: 'Folding Beijing', t: 'Folding Beijing', a: 'Hao Jingfang',
+        bg: 'linear-gradient(150deg, #3B3A5A, #17162B)', fg: '#C7B9FF',
+        d: 'A city that literally folds away its classes on a schedule. The premise is science fiction and the inequality underneath it is not.',
+        tags: ['Science Fiction'] },
+      { cn: '鱼不存在', img: 'images/books/08-yubucunzai.jpg', en: 'Why Fish Don\'t Exist', t: 'Why Fish Don\'t Exist', a: 'Lulu Miller',
+        bg: 'linear-gradient(150deg, #35A0B5, #1B6478)', fg: '#EAFBFF',
+        d: 'Part biography, part science, part memoir, ending somewhere I did not expect. It is the best argument I have read for holding your categories loosely.',
+        tags: ['Popular Science'] }
+    ];
+
+    function makeCover(b, big) {
+      const c = document.createElement('div');
+      c.className = big ? 'bd-cover' : 'bk-cover';
+      const img = document.createElement('img');
+      img.src = b.img;
+      img.alt = b.cn + ' cover';
+      img.loading = 'lazy';
+      c.appendChild(img);
+      return c;
+    }
+
+    (function renderShelf() {
+      const rows = [document.getElementById('shelfRow1'), document.getElementById('shelfRow2')];
+      if (!rows[0]) return;
+      books.forEach((b, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'bk';
+        btn.type = 'button';
+        btn.title = b.cn + ' · ' + b.t;
+        btn.appendChild(makeCover(b, false));
+        btn.addEventListener('click', () => showBook(i, btn));
+        rows[i < 4 ? 0 : 1].appendChild(btn);
+      });
+    })();
+
+    function showBook(i, el) {
+      const b = books[i];
+      document.querySelectorAll('.bk').forEach(x => x.classList.remove('active'));
+      if (el) el.classList.add('active');
+      const d = document.getElementById('bookDetail');
+      d.classList.remove('empty');
+      const info = document.createElement('div');
+      info.className = 'bd-info';
+      const h = document.createElement('h4'); h.textContent = b.cn;
+      const et = document.createElement('div'); et.className = 'bd-en-title'; et.textContent = b.t;
+      const au = document.createElement('div'); au.className = 'bd-author'; au.textContent = b.a;
+      const de = document.createElement('div'); de.className = 'bd-desc'; de.textContent = b.d;
+      const tg = document.createElement('div'); tg.className = 'bd-tags';
+      b.tags.forEach(t => { const sp = document.createElement('span'); sp.textContent = t; tg.appendChild(sp); });
+      info.append(h, et, au, de, tg);
+      d.innerHTML = '';
+      d.append(makeCover(b, true), info);
+    }
+
+    // ========== SLIDE DECK ==========
+    function deckNav(btn, dir) {
+      const deck = btn.closest('.deck');
+      const track = deck.querySelector('.deck-track');
+      const slides = track.querySelectorAll('.deck-slide');
+      let idx = parseInt(deck.dataset.index) || 0;
+      idx += dir;
+      if (idx < 0) idx = slides.length - 1;
+      if (idx >= slides.length) idx = 0;
+      deck.dataset.index = idx;
+      track.style.transform = `translateX(-${idx * 100}%)`;
+      const now = deck.querySelector('.deck-now');
+      if (now) now.textContent = idx + 1;
+    }
 
     // ========== FLIP CARD & CAROUSEL ==========
     function flipCard(card, event) {
