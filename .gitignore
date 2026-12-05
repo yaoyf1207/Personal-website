@@ -1,7 +1,16 @@
+# macOS
 .DS_Store
+
+# tooling
 .claude/
+
+# personal document drawer — stays on this Mac, never published
+_private/
+
+# stray document formats anywhere in the repo
+*.docx
+*.pptx
+*.key
 *.pdf
-gre prep 图片.png
-YYF单词助手.html
-# keep PDFs that the site links to
-!images/projects/*.pdf
+# ...except the two PDFs the site actually links to
+!media/projects/**/*.pdf

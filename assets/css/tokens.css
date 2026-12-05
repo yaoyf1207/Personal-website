@@ -1,0 +1,22 @@
+/* Design tokens — colours, fonts. Edit this file to recolour the site. */
+
+:root {
+  --cream: #FFF8F0;
+  --warm-white: #FFFDF9;
+  --peach: #FFDAB9;
+  --coral: #FF8C6B;
+  --coral-deep: #E8735A;
+  --amber: #FFB347;
+  --amber-light: #FFD699;
+  --rose: #F4A0A0;
+  --lavender: #C3B1E1;
+  --sage: #A8C5A0;
+  --sky: #A8D8EA;
+  --charcoal: #2D2D2D;
+  --text: #3D3530;
+  --text-light: #7A6F66;
+  --text-lighter: #A89F97;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+  --font-mono: 'Space Mono', monospace;
+}
