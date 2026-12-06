@@ -16,8 +16,8 @@ body {
 }
 
 ::selection {
-  background: var(--peach);
-  color: var(--charcoal);
+  background: var(--amber);
+  color: var(--navy);
 }
 
 a { text-decoration: none; color: inherit; }
@@ -106,7 +106,7 @@ nav {
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 nav.scrolled {
-  background: rgba(255, 248, 240, 0.85);
+  background: rgba(252, 251, 247, 0.85);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   padding: 14px 40px;
@@ -116,7 +116,7 @@ nav.scrolled {
   font-family: var(--font-display);
   font-size: 1.6rem;
   font-weight: 700;
-  color: var(--coral-deep);
+  color: var(--navy);
   letter-spacing: -0.02em;
   transition: transform 0.3s;
 }
@@ -137,8 +137,8 @@ nav.scrolled {
   position: relative;
 }
 .nav-link:hover, .nav-link.active {
-  color: var(--coral-deep);
-  background: rgba(255, 140, 107, 0.1);
+  color: var(--navy);
+  background: rgba(245, 200, 58, 0.22);
 }
 
 .hamburger {
@@ -165,7 +165,7 @@ nav.scrolled {
   display: none;
   position: fixed;
   top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(255, 248, 240, 0.97);
+  background: rgba(252, 251, 247, 0.97);
   backdrop-filter: blur(20px);
   z-index: 999;
   flex-direction: column;
@@ -190,6 +190,12 @@ nav.scrolled {
 }
 
 /* ========== SECTION COMMONS ========== */
+/* Every section paints the ground itself. The blurred background blobs sit
+   at z-index -1, so an opaque section is also what keeps them from tinting
+   the page — the design calls for one even ground, not a wash. */
+.section, .hero {
+  background: var(--cream);
+}
 .section {
   padding: 120px 0;
   position: relative;
@@ -199,18 +205,21 @@ nav.scrolled {
   font-size: 0.75rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--coral);
+  color: var(--navy);
   margin-bottom: 16px;
   display: flex;
   align-items: center;
   gap: 12px;
 }
 .section-label span {
-  background: var(--coral);
-  color: white;
+  background: var(--amber);
+  color: var(--navy);
   padding: 4px 10px;
-  border-radius: 100px;
+  border: 2px solid var(--navy);
+  border-radius: 3px;
+  box-shadow: 3px 3px 0 var(--navy);
   font-size: 0.7rem;
+  font-weight: 700;
 }
 .section-heading {
   font-family: var(--font-display);

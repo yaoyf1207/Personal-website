@@ -259,42 +259,6 @@
       });
     });
 
-    // ========== MAGNETIC BUTTONS ==========
-    document.querySelectorAll('.magnetic').forEach(btn => {
-      btn.addEventListener('mousemove', e => {
-        const rect = btn.getBoundingClientRect();
-        const x = e.clientX - rect.left - rect.width / 2;
-        const y = e.clientY - rect.top - rect.height / 2;
-        btn.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px)`;
-      });
-      btn.addEventListener('mouseleave', () => {
-        btn.style.transform = '';
-      });
-    });
-
-    // ========== SPARKLE ON CLICK ==========
-    const sparkleColors = ['#FF8C6B', '#FFB347', '#C3B1E1', '#A8D8EA', '#F4A0A0', '#A8C5A0'];
-    document.addEventListener('click', e => {
-      const sparkle = document.createElement('div');
-      sparkle.className = 'sparkle';
-      sparkle.style.left = e.clientX + 'px';
-      sparkle.style.top = e.clientY + 'px';
-
-      for (let i = 0; i < 8; i++) {
-        const particle = document.createElement('div');
-        particle.className = 'sparkle-particle';
-        const angle = (Math.PI * 2 / 8) * i;
-        const distance = 20 + Math.random() * 30;
-        particle.style.setProperty('--tx', Math.cos(angle) * distance + 'px');
-        particle.style.setProperty('--ty', Math.sin(angle) * distance + 'px');
-        particle.style.background = sparkleColors[Math.floor(Math.random() * sparkleColors.length)];
-        sparkle.appendChild(particle);
-      }
-
-      document.body.appendChild(sparkle);
-      setTimeout(() => sparkle.remove(), 700);
-    });
-
     // ========== PARALLAX BLOBS ==========
     window.addEventListener('scroll', () => {
       const scrollY = window.scrollY;

@@ -18,18 +18,22 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(255, 140, 107, 0.12);
-  color: var(--coral-deep);
+  background: var(--amber);
+  color: var(--navy);
   padding: 8px 18px;
-  border-radius: 100px;
+  border: 2px solid var(--navy);
+  border-radius: 4px;
+  box-shadow: 3px 3px 0 var(--navy);
   font-size: 0.8rem;
-  font-weight: 500;
+  font-weight: 600;
   margin-bottom: 24px;
 }
+/* Lime on gold is only 1.01:1 — the navy ring is what makes this read. */
 .badge-dot {
-  width: 8px; height: 8px;
-  background: #4CAF50;
-  border-radius: 50%;
+  width: 9px; height: 9px;
+  background: var(--lime);
+  border-radius: 2px;
+  box-shadow: 0 0 0 2px var(--navy);
   animation: pulse-dot 2s ease-in-out infinite;
 }
 @keyframes pulse-dot {
@@ -88,31 +92,26 @@
   align-items: center;
   gap: 8px;
   padding: 14px 32px;
-  border-radius: 100px;
+  border: 2.5px solid var(--navy);
+  border-radius: 6px;
+  box-shadow: 4px 4px 0 var(--navy);
   font-size: 0.9rem;
   font-weight: 600;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.12s, box-shadow 0.12s;
   cursor: pointer;
-  border: none;
 }
 .btn-warm {
-  background: linear-gradient(135deg, var(--coral) 0%, var(--amber) 100%);
-  color: white;
-  box-shadow: 0 4px 20px rgba(255, 140, 107, 0.3);
-}
-.btn-warm:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgba(255, 140, 107, 0.4);
+  background: var(--amber);
+  color: var(--navy);
 }
 .btn-ghost {
-  background: transparent;
-  color: var(--text);
-  border: 2px solid rgba(45, 45, 45, 0.15);
+  background: var(--warm-white);
+  color: var(--navy);
 }
-.btn-ghost:hover {
-  border-color: var(--coral);
-  color: var(--coral);
-  transform: translateY(-2px);
+/* The button presses into the page instead of floating off it. */
+.btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--navy);
 }
 
 /* Hero Photo */
@@ -188,17 +187,29 @@
   position: absolute;
   background: white;
   padding: 8px 16px;
-  border-radius: 100px;
+  border-radius: 4px;
   font-size: 0.75rem;
   font-weight: 600;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  color: var(--navy);
+  border: 2px solid var(--navy);
+  box-shadow: 3px 3px 0 var(--navy);
   animation: floatTag 4s ease-in-out infinite;
   white-space: nowrap;
 }
-.ftag-1 { top: 10%; right: -10%; color: var(--coral); animation-delay: 0s; }
-.ftag-2 { bottom: 30%; right: -15%; color: var(--lavender); animation-delay: -1s; }
-.ftag-3 { top: 30%; left: -15%; color: var(--sage); animation-delay: -2s; }
-.ftag-4 { bottom: 10%; left: -10%; color: var(--amber); animation-delay: -3s; }
+/* The colour is a chip, not the text: pastels fail as type, pass as fills. */
+.ftag::before {
+  content: '';
+  display: inline-block;
+  width: 8px; height: 8px;
+  margin-right: 7px;
+  vertical-align: 1px;
+  background: var(--chip);
+  box-shadow: 0 0 0 1.5px var(--navy);
+}
+.ftag-1 { top: 10%; right: -10%; --chip: var(--rose-bright); animation-delay: 0s; }
+.ftag-2 { bottom: 30%; right: -15%; --chip: #5AAADE; animation-delay: -1s; }
+.ftag-3 { top: 30%; left: -15%; --chip: var(--lime); animation-delay: -2s; }
+.ftag-4 { bottom: 10%; left: -10%; --chip: var(--amber); animation-delay: -3s; }
 
 @keyframes floatTag {
   0%, 100% { transform: translateY(0); }
@@ -225,7 +236,7 @@
 }
 .scroll-line {
   width: 1px; height: 40px;
-  background: linear-gradient(to bottom, var(--coral), transparent);
+  background: var(--navy);
   animation: scrollPulse 2s ease-in-out infinite;
 }
 @keyframes scrollPulse {
@@ -341,7 +352,7 @@
 }
 
 /* ===== BIG TOOL ILLUSTRATIONS (magnifier + toolbox) ===== */
-.interactive-card { cursor: pointer; user-select: none; }
+.interactive-card { cursor: pointer; }
 .about-tools {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -351,7 +362,6 @@
 .tool-block {
   text-align: center;
   cursor: pointer;
-  user-select: none;
   padding: 24px 12px 12px;
   outline: none;
 }
@@ -384,12 +394,12 @@
   width: 26px;
   height: 104px;
   border-radius: 13px;
-  background: linear-gradient(135deg, #6a5d53, #2D2D2D);
+  background: linear-gradient(135deg, #5560C4, var(--navy));
   top: 150px;
   left: 150px;
   transform-origin: top center;
   transform: rotate(45deg);
-  box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+  box-shadow: 0 5px 16px rgba(42,53,140,0.3);
   z-index: 1;
 }
 .mag-lens {
@@ -399,22 +409,38 @@
   width: 176px;
   height: 176px;
   border-radius: 50%;
-  border: 11px solid #2D2D2D;
-  background: radial-gradient(circle at 34% 28%, rgba(255,255,255,0.96), rgba(195,177,225,0.30) 72%);
+  border: 11px solid var(--navy);
+  background: radial-gradient(circle at 33% 27%,
+      #FFFDF5 0%, #FEF3D8 34%, #F8E6B4 66%, #EBD392 100%);
   overflow: hidden;
-  box-shadow: 0 12px 34px rgba(0,0,0,0.16), inset 0 0 0 2px rgba(255,255,255,0.5);
+  box-shadow: 0 14px 34px rgba(42,53,140,0.18),
+              inset 0 -14px 26px rgba(42,53,140,0.10),
+              inset 0 0 0 3px rgba(255,255,255,0.85);
   z-index: 2;
   transition: filter 0.55s cubic-bezier(0.16,1,0.3,1), opacity 0.55s, transform 0.55s;
 }
 .mag-lens::after {
   content: '';
   position: absolute;
-  top: 16px; left: 22px;
-  width: 56px; height: 30px;
-  background: rgba(255,255,255,0.6);
+  top: 18px; left: 24px;
+  width: 66px; height: 36px;
+  background: #FFFFFF;
+  opacity: 0.92;
   border-radius: 50%;
   transform: rotate(-32deg);
   filter: blur(3px);
+  pointer-events: none;
+  z-index: 4;
+}
+.mag-lens::before {
+  content: '';
+  position: absolute;
+  top: 62px; left: 20px;
+  width: 22px; height: 12px;
+  background: rgba(255,255,255,0.75);
+  border-radius: 50%;
+  transform: rotate(-32deg);
+  filter: blur(2px);
   pointer-events: none;
   z-index: 4;
 }
@@ -426,7 +452,7 @@
   justify-content: center;
   font-family: var(--font-display);
   font-size: 3.4rem;
-  color: rgba(61,53,48,0.22);
+  color: rgba(42,53,140,0.30);
   transition: opacity 0.4s;
 }
 /* When opened: the glass blurs & fades, and the tags burst out of the frame */
@@ -445,14 +471,14 @@
   top: 92px; left: 100px;
   transform: translate(-50%, -50%) scale(0.25);
   opacity: 0;
-  background: rgba(255,140,107,0.16);
-  color: var(--coral-deep);
-  padding: 6px 14px;
+  background: var(--word-pink);
+  color: var(--warm-white);
+  padding: 7px 16px;
   border-radius: 100px;
   font-size: 0.74rem;
   font-weight: 600;
   white-space: nowrap;
-  box-shadow: 0 6px 18px rgba(255,140,107,0.18);
+  box-shadow: 0 6px 16px rgba(193,68,120,0.28);
   transition: transform 0.6s cubic-bezier(0.34,1.56,0.64,1), opacity 0.45s;
 }
 .tool-block.open .burst-tag { opacity: 1; }
@@ -507,9 +533,9 @@
   position: absolute;
   left: 0; right: 0; bottom: 0;
   height: 92px;
-  background: linear-gradient(160deg, #FF9E6B, #E8735A);
+  background: var(--peach);
   border-radius: 12px 12px 16px 16px;
-  box-shadow: inset 0 -10px 18px rgba(0,0,0,0.14), 0 12px 28px rgba(232,115,90,0.32);
+  box-shadow: inset 0 -10px 18px rgba(0,0,0,0.14), 0 12px 28px rgba(245,168,80,0.32);
 }
 .tb-base::after {
   content: '';
@@ -524,7 +550,7 @@
   position: absolute;
   left: -3px; right: -3px; top: 0;
   height: 40px;
-  background: linear-gradient(#FFC078, #FF9E6B);
+  background: var(--amber);
   border-radius: 12px 12px 6px 6px;
   transform-origin: bottom center;
   transition: transform 0.55s cubic-bezier(0.16,1,0.3,1);
@@ -563,9 +589,11 @@
   font-family: var(--font-mono);
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: white;
+  color: var(--navy);
+  background: var(--lavender-pale);
+  border: 1.5px solid var(--navy);
   padding: 3px 10px;
-  border-radius: 100px;
+  border-radius: 3px;
   margin-bottom: 10px;
 }
 .tl-open-cue {
@@ -582,6 +610,7 @@
   overflow: hidden;
   padding: 24px 0;
   background: var(--charcoal);
+  color: var(--warm-white);
   position: relative;
 }
 .marquee-track {
@@ -593,7 +622,7 @@
 .marquee-item {
   font-family: var(--font-display);
   font-size: 1.2rem;
-  color: rgba(255,255,255,0.6);
+  color: var(--warm-white);
   white-space: nowrap;
   display: flex;
   align-items: center;
@@ -611,7 +640,7 @@
 
 /* ========== JOURNEY / TIMELINE ========== */
 .journey-section {
-  background: linear-gradient(180deg, var(--cream) 0%, var(--warm-white) 100%);
+  background: var(--cream);
 }
 .timeline {
   position: relative;
@@ -623,7 +652,7 @@
   left: 50%;
   top: 0; bottom: 0;
   width: 2px;
-  background: linear-gradient(to bottom, var(--peach), var(--lavender), var(--sage));
+  background: var(--navy);
   transform: translateX(-50%);
 }
 .tl-item {
@@ -801,7 +830,7 @@
 }
 
 /* ========== BOOK OF LIFE ========== */
-.book-section { background: linear-gradient(180deg, var(--warm-white) 0%, var(--cream) 100%); }
+.book-section { background: var(--cream); }
 .book-intro {
   font-size: 1.05rem;
   color: var(--text-light);
@@ -1043,10 +1072,10 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  background: rgba(255,255,255,0.2);
+  background: var(--navy);
+  color: var(--warm-white);
   padding: 12px 20px;
   border-radius: 12px;
-  backdrop-filter: blur(10px);
 }
 .proj-diagram span {
   color: white;
@@ -1100,7 +1129,7 @@
 
 /* ========== MY WORLD ========== */
 .world-section {
-  background: linear-gradient(180deg, var(--warm-white) 0%, var(--cream) 100%);
+  background: var(--cream);
 }
 .world-intro {
   font-size: 1.05rem;
@@ -1165,6 +1194,7 @@
   border-radius: 20px;
   overflow: hidden;
   background: var(--charcoal);
+  color: var(--warm-white);
 }
 /* Carousel on the back */
 .carousel {
@@ -1373,6 +1403,7 @@
 /* mini cover on the shelf */
 .bk {
   cursor: pointer;
+  color: inherit;
   border: none;
   padding: 0;
   background: none;
@@ -1388,7 +1419,7 @@
   border-radius: 3px 6px 6px 3px;
   position: relative;
   overflow: hidden;
-  background: #efe7dc;
+  background: var(--lavender-pale);
   box-shadow: 2px 4px 12px rgba(0,0,0,0.22), inset -1px 0 2px rgba(255,255,255,0.25);
 }
 .bk-cover img, .bd-cover img {
@@ -1441,7 +1472,7 @@
   top: 100px;
 }
 .book-detail.empty { align-items: center; justify-content: center; text-align: center; }
-.book-detail.empty .bd-placeholder { color: rgba(255,255,255,0.45); font-size: 0.9rem; }
+.book-detail.empty .bd-placeholder { color: rgba(255,255,255,0.78); font-size: 0.9rem; }
 /* the big cover shown in the detail panel */
 .bd-cover {
   width: 138px;
@@ -1450,7 +1481,7 @@
   flex-shrink: 0;
   position: relative;
   overflow: hidden;
-  background: #efe7dc;
+  background: var(--lavender-pale);
   box-shadow: 0 10px 26px rgba(0,0,0,0.45);
 }
 .bd-cover .bk-cn { font-size: 1.35rem; letter-spacing: 0.1em; }
@@ -1477,7 +1508,8 @@
   position: relative;
   border-radius: 12px;
   overflow: hidden;
-  background: #0f1220;
+  background: var(--navy);
+  color: var(--warm-white);
   box-shadow: 0 4px 16px rgba(0,0,0,0.12);
   margin: 12px 0 4px;
 }
@@ -1542,30 +1574,31 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  background: white;
+  background: var(--warm-white);
+  color: var(--navy);
   padding: 18px 32px;
-  border-radius: 16px;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.04);
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  border: 1px solid rgba(0,0,0,0.04);
+  border: 2.5px solid var(--navy);
+  border-radius: 6px;
+  box-shadow: 4px 4px 0 var(--navy);
+  transition: transform 0.12s, box-shadow 0.12s;
 }
 .contact-btn:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 40px rgba(0,0,0,0.08);
-  border-color: var(--coral);
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--navy);
 }
 .cb-icon {
   width: 40px; height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, var(--coral), var(--amber));
-  color: white;
-  border-radius: 12px;
+  background: var(--amber);
+  color: var(--navy);
+  border: 2px solid var(--navy);
+  border-radius: 4px;
   font-weight: 700;
   font-size: 1rem;
 }
-.cb-icon svg { fill: white; }
+.cb-icon svg { fill: var(--navy); }
 .cb-text {
   font-size: 0.9rem;
   font-weight: 500;
@@ -1586,4 +1619,61 @@ footer p {
   font-size: 0.72rem !important;
   margin-top: 6px;
   font-style: italic;
+}
+
+/* ========================================================================
+   SECTION ACCENTS
+   Each section owns one colour. It appears in exactly two places: the fill
+   of the numbered pill, and one word inside the heading. Nowhere else — no
+   coloured strips on cards, no decorative blocks.
+
+   The pill fills are the raw palette colours, because navy sitting ON them
+   passes at 11px (4.1-7.1:1). The heading words are deepened versions of
+   the same hues, because those same colours used AS text land at 1.5-2.5:1
+   and no amount of tuning fixes that. Bright = fill, navy = ink.
+   ===================================================================== */
+
+#home    .section-label span { background: var(--amber); }
+#about   .section-label span { background: var(--word-pink); color: var(--warm-white); }
+/* sky #5AAADE reads 4.15 under the 11px pill number; baby blue is 7.00 */
+#journey .section-label span { background: var(--baby-blue); }
+#projects .section-label span { background: var(--peach); }
+#world   .section-label span { background: var(--lime); }
+#contact .section-label span { background: var(--lavender-pale); }
+
+/* The one word per heading that carries the section's colour.
+   All are 30-48px, so the bar is 3:1, measured on --cream:
+     economics / math / creativity  4.65    built      3.23
+     curiosity                      3.38    me         3.07 */
+#about .about-heading em        { color: var(--word-pink); }
+#journey .section-heading .hl   { color: var(--word-blue); }
+#projects .section-heading .hl  { color: var(--word-orange); }
+#world .section-heading em      { color: var(--word-green); }
+.section-heading .hl,
+#world .section-heading em      { font-weight: 700; font-style: normal; }
+
+/* "wonderful" is a marker stripe rather than coloured type: navy on gold
+   is 6.65:1, where the same gold as text would be 1.6:1. */
+#contact .section-heading em {
+  color: var(--navy);
+  background: var(--amber);
+  padding: 0 0.14em 0.04em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  border-radius: 2px;
+  font-weight: 700;
+}
+
+/* ===== HERO LETTERING — the only outlined type on the site =====
+   Bright gold on a pale ground is 1.54:1 as plain fill. The navy stroke is
+   what carries the contrast, and paint-order keeps it outside the glyph so
+   the fill stays clean. Nothing past the first screen is stroked. */
+#home .hero-title em,
+#home .rw-word {
+  color: var(--amber);
+  -webkit-text-fill-color: var(--amber);
+  -webkit-text-stroke: 2.5px var(--navy);
+  paint-order: stroke fill;
+  font-style: normal;
+  font-size: 0.94em;
 }

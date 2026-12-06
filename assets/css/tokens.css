@@ -1,21 +1,48 @@
-/* Design tokens — colours, fonts. Edit this file to recolour the site. */
+/* Design tokens — colours, fonts. Edit this file to recolour the site.
+
+   The scheme: one pale warm ground everywhere, navy as the only ink, and
+   bright colour reserved for FILLS (pills, badges, chips) plus one chosen
+   word per heading. That split is not taste, it is measurement — on this
+   ground navy is the only palette colour that survives as body text
+   (10.2:1), while navy ON the bright colours passes at 4.1-7.1. So the
+   bright colours became plates and navy became the ink.
+
+   Headings run 30-48px, which is WCAG "large text", so their bar is 3:1
+   rather than 4.5:1. That is what lets the heading words stay vivid. */
 
 :root {
-  --cream: #FFF8F0;
-  --warm-white: #FFFDF9;
-  --peach: #FFDAB9;
-  --coral: #FF8C6B;
-  --coral-deep: #E8735A;
-  --amber: #FFB347;
-  --amber-light: #FFD699;
-  --rose: #F4A0A0;
-  --lavender: #C3B1E1;
-  --sage: #A8C5A0;
-  --sky: #A8D8EA;
-  --charcoal: #2D2D2D;
-  --text: #3D3530;
-  --text-light: #7A6F66;
-  --text-lighter: #A89F97;
+  /* --- ground and plates --- */
+  --cream:        #FCFBF7;   /* the one page background, everywhere */
+  --warm-white:   #FFFFFF;   /* cards sitting on the ground */
+  --navy:         #2A358C;   /* the ink, and every outline */
+
+  /* --- bright fills: colour goes here, never into body text --- */
+  --amber:        #F5C83A;   /* gold — hero badge, highlighter, 01 pill */
+  --amber-light:  #FBE49B;
+  --peach:        #F5A850;   /* 03 pill */
+  --rose-bright:  #F07BAA;
+  --lime:         #AADF2C;   /* 04 pill, the availability chip */
+  --baby-blue:    #B0D8EE;   /* 02 pill */
+  --lavender-pale:#CDD2EC;   /* 05 pill, book covers */
+
+  /* --- the heading words, each measured on --cream at the 3:1 bar --- */
+  --word-pink:    #C14478;   /* economics / math / creativity   4.65 */
+  --word-blue:    #3A93D2;   /* built                           3.23 */
+  --word-orange:  #E85D04;   /* curiosity                       3.38 */
+  --word-green:   #5FA127;   /* me                              3.07 */
+
+  /* --- legacy names, kept so existing rules keep working --- */
+  --coral:        #C14478;
+  --coral-deep:   #A8305F;
+  --rose:         #C14478;
+  --sky:          #3A93D2;
+  --sage:         #5FA127;
+  --lavender:     #6B5FA8;
+  --charcoal:     #2A358C;
+  --text:         #2A358C;
+  --text-light:   #2A358C;
+  --text-lighter: #2A358C;
+
   --font-display: 'Playfair Display', Georgia, serif;
   --font-body: 'Inter', -apple-system, sans-serif;
   --font-mono: 'Space Mono', monospace;

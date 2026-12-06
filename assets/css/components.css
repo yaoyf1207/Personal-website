@@ -1,9 +1,4 @@
-/* Reusable widgets: loader, sparkle, tilt, card CTA, project modal. */
-
-/* ========== MAGNETIC BUTTON EFFECT ========== */
-.magnetic {
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
+/* Reusable widgets: loader, tilt, card CTA, project modal. */
 
 /* ========== PAGE LOADER ========== */
 .loader {
@@ -44,23 +39,6 @@
 @keyframes loadFill {
   0% { width: 0; }
   100% { width: 100%; }
-}
-
-/* ========== SPARKLE ON CLICK ========== */
-.sparkle {
-  position: fixed;
-  pointer-events: none;
-  z-index: 9995;
-}
-.sparkle-particle {
-  position: absolute;
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  animation: sparkleOut 0.6s ease-out forwards;
-}
-@keyframes sparkleOut {
-  0% { transform: translate(0, 0) scale(1); opacity: 1; }
-  100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
 }
 
 /* ========== SMOOTH SECTION DIVIDER ========== */
@@ -159,6 +137,18 @@
   background: white;
   transform: rotate(90deg);
 }
+/* Inside a modal the ink stays neutral. Navy is the page's accent; on a
+   dense white reading panel under a coloured header it reads as a third
+   colour competing with the header. Re-pointing the tokens here re-colours
+   every rule in the panel at once, rather than one selector at a time. */
+.modal-overlay {
+  --charcoal:     #2D2D2D;   /* 13.8:1 on white */
+  --text:         #3D3530;   /* 12.0:1 */
+  --text-light:   #6B625A;   /*  6.0:1 — body grey */
+  --text-lighter: #776E66;   /*  5.0:1 — captions and hints */
+  --sage:         #4A7D1F;   /*  5.0:1 — the small "TOOL 01" labels */
+}
+
 .modal-header {
   padding: 48px 40px 36px;
   border-radius: 24px 24px 0 0;
@@ -269,7 +259,7 @@
   font-family: var(--font-mono);
   font-size: 0.66rem;
   background: rgba(168,197,160,0.18);
-  color: #5a7a52;
+  color: #4F6E48;   /* 5.1:1 — was #5a7a52 at 4.36 */
   padding: 3px 9px;
   border-radius: 6px;
 }
