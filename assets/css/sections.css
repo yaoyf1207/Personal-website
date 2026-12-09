@@ -291,13 +291,60 @@
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   border: 1px solid rgba(0,0,0,0.04);
 }
+/* Calm hover: the card does not follow the mouse, it only settles a
+   little and its edge darkens. */
 .about-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(0,0,0,0.07);
 }
+@media (prefers-reduced-motion: reduce) { .about-card:hover { transform: none; } }
+
 .card-icon {
   font-size: 1.8rem;
   margin-bottom: 12px;
+}
+/* icon and heading share one line */
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.card-title .card-icon { font-size: 1.35rem; margin-bottom: 0; line-height: 1; transform: translateY(1px); }
+.card-title h3 { margin-bottom: 0; line-height: 1; font-size: 1.4rem; }
+/* the small language card under the bio */
+/* The Language card: a full-width panel under the bio. On a wide screen the
+   left column stretches to the Education card's height, and this card grows
+   to fill the leftover space so the two columns end level — with its own
+   content centred, so the card never looks empty. The Education card keeps
+   its natural height, so it has no blank strip at the bottom. */
+.about-lang {
+  padding: 22px 26px;
+}
+.about-lang .card-title { margin-bottom: 10px; }
+@media (min-width: 769px) {
+  .about-section .about-layout { align-items: stretch; }
+  .about-left { display: flex; flex-direction: column; }
+  .about-left .about-bio { margin-bottom: 18px; }
+  .about-lang {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+/* On a wide screen the Education card fills the full column height and its
+   entries spread to the bottom, so the card ends level with the Language
+   card and never leaves a blank strip. */
+@media (min-width: 769px) {
+  .about-right, .about-right .about-cards { height: 100%; }
+  .about-right .about-cards > .about-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .about-right .about-card > .card-title { margin-bottom: 6px; }
 }
 .about-card h3 {
   font-family: var(--font-display);
@@ -1677,3 +1724,21 @@ footer p {
   font-style: normal;
   font-size: 0.94em;
 }
+
+
+/* IIR agent flow diagram (Bayer project modal) */
+.iir-flow { margin: 14px 0 6px; }
+.iir-step {
+  display: flex; gap: 12px; align-items: flex-start;
+  border: 2px solid var(--navy); border-radius: 10px;
+  background: var(--warm-white); padding: 12px 14px;
+}
+.iir-step .iir-n {
+  flex: 0 0 26px; height: 26px; border-radius: 50%;
+  background: var(--navy); color: #fff;
+  font-family: var(--font-mono); font-size: 0.8rem;
+  display: flex; align-items: center; justify-content: center;
+}
+.iir-step strong { color: var(--navy); }
+.iir-step p { margin: 4px 0 0; font-size: 0.84rem; color: var(--text-light); line-height: 1.5; }
+.iir-arrow { text-align: center; color: var(--navy); font-size: 1.1rem; line-height: 1; margin: 6px 0; opacity: .55; }

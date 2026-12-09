@@ -1,0 +1,69 @@
+/* Project ribbon: a WebGL ticket strip in place of the card grid.
+   The page around it keeps the site's own ground and type. */
+
+.ribbon-stage {
+  position: relative;
+  /* full window width: the ribbon is not boxed into the text column */
+  width: 100vw;
+  left: 50%;
+  margin-left: -50vw;
+  height: clamp(640px, 108vh, 1040px);
+  margin-top: 8px;
+}
+
+.ribbon-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* no hard edge: the coil dissolves into the page above and below */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 78%, transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 78%, transparent 100%);
+  /* a vertical swipe still scrolls the page; only sideways drives the ribbon */
+  touch-action: pan-y;
+  cursor: grab;
+}
+.ribbon-canvas[data-hover="true"] { cursor: pointer; }
+.ribbon-canvas[data-drag="true"]  { cursor: grabbing; }
+.ribbon-canvas:focus-visible { outline: 2px solid var(--navy); outline-offset: -4px; }
+
+/* The same projects as plain buttons. Off screen while the ribbon runs, so
+   keyboards and screen readers still reach every project; shown as a grid
+   if WebGL is unavailable. */
+.ribbon-list {
+  list-style: none;
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.ribbon-stage.flat { height: auto; width: auto; left: auto; margin-left: 0; }
+.ribbon-stage.flat .ribbon-canvas { display: none; }
+.ribbon-stage.flat .ribbon-list {
+  position: static; width: auto; height: auto; clip: auto; white-space: normal;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px;
+}
+.ribbon-list button {
+  width: 100%;
+  min-height: 64px;
+  padding: 12px 14px;
+  text-align: left;
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--navy);
+  background: var(--warm-white);
+  border: 2px solid var(--navy);
+  border-radius: 6px;
+  box-shadow: 3px 3px 0 var(--navy);
+  cursor: pointer;
+}
+
+@media (max-width: 620px) {
+  .ribbon-stage { height: clamp(520px, 92vh, 760px); }
+}
+
+/* The ribbon runs straight into the next section: no band of empty page
+   between the last coil and "My World". */
+#projects.projects-section { padding-bottom: 0; overflow-x: clip; }
+#world.world-section { padding-top: 24px; }
